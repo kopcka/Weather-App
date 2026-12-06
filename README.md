@@ -1,32 +1,62 @@
-# React + TypeScript + Vite
+# Weather App
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Небольшое приложение для просмотра текущей погоды в любом городе. Вводишь название, выбираешь город из подсказок и получаешь температуру и иконку, которая соответствует погоде.
 
-Currently, two official plugins are available:
+**Демо:** https://kopcka.github.io/Weather-App/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+![Weather App](./screenshot.png)
 
-## React Compiler
+## Возможности
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Поиск города по названию с подсказками (до 5 вариантов)
+- Текущая температура выбранного города
+- Иконка погоды: солнце, облачно, дождь или ветер (определяется по коду погоды и скорости ветра)
+- Отдельные состояния загрузки и ошибки для поиска и для карточки погоды
 
-## Expanding the Oxlint configuration
+## Технологии
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+- React и TypeScript
+- Vite
+- SCSS (CSS-модули)
+- Context API и собственный хук `useWeather` для общего состояния
+- [Open-Meteo](https://open-meteo.com/) (геокодинг и прогноз погоды), API-ключ не нужен
+- GitHub Pages и пакет `gh-pages` для деплоя
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+## Запуск локально
+
+```bash
+git clone https://github.com/kopcka/Weather-App.git
+cd Weather-App
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Другие команды:
+
+```bash
+npm run build    # сборка в папку dist
+npm run deploy   # сборка и публикация на GitHub Pages
+```
+
+## Структура проекта
+
+Код разложен по слоям в духе Feature-Sliced Design: слой может импортировать только из слоёв ниже себя.
+
+```
+src/
+  1-app/        # точка входа и корневой компонент
+  3-widgets/    # крупные блоки интерфейса (Main)
+  4-features/   # поиск города (weather-search)
+  5-entities/   # контекст с данными о погоде (WeatherProvider, useWeather)
+  6-shared/     # запросы к API, определение группы погоды, иконки
+```
+
+## Планы
+
+- Показывать до трёх городов одновременно (несколько карточек)
+- Выбор городов через поле с тегами и удаление карточек
+- Дополнительные данные в карточке: ощущаемая температура, ветер, влажность
+
+## Источник данных
+
+Данные о погоде и поиск городов: [Open-Meteo.com](https://open-meteo.com/) (лицензия CC BY 4.0).
