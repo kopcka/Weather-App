@@ -1,0 +1,85 @@
+.main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  row-gap: 32px;
+
+  &Title {
+    font-size: 2.25rem;
+    color: white;
+  }
+
+  &CardInfoCity {
+    position: relative;
+    background-image: 
+      linear-gradient(to bottom right, rgba(253, 186, 116, 100%) 0%, rgba(252, 165, 165, 100%) 100%);
+    width: auto;
+    height: auto;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    z-index: 2;
+
+    &Wrap {
+      display: flex;
+      flex-direction: row;
+      row-gap: 16px;
+    }
+
+    &Header {
+      display: flex;
+      flex-direction: column;
+      row-gap: 8px;
+    }
+
+    &Title {
+      font-size: 1.5rem;
+      line-height: 1.33;
+      font-weight: 600;
+      white-space: nowrap;
+      position: relative;
+    }
+
+    &Img {
+      margin-left: 24px;
+    }
+
+    &Temp {
+      font-size: 3rem;
+      font-weight: 700;
+    }
+
+    &WeatherList {
+      flex-direction: column;
+      
+    }
+
+    &WeatherItem {
+      display: flex;
+      font-display: row;
+      column-gap: 8px;
+      justify-content: start;
+      align-items: start;
+    }
+  }
+
+  &List {
+    display: flex;
+    flex-direction: row;
+    column-gap: 32px;
+  }
+
+
+}
+
+.loadingWeather {
+  color: white;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.errorWeather {
+  color: red;
+  font-size: 18px;
+  font-weight: 600;
+}
